@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German Tutor AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-language"></i>
+                <span>GermanAI</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item active" onclick="switchView('chat')">
+                    <i class="fa-regular fa-comments"></i>
+                    <span>Tutor Chat</span>
+                </li>
+                <li class="nav-item" onclick="switchView('flashcards')">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Flashcards</span>
+                </li>
+            </ul>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span>Streak</span>
+                    <span class="stat-value" id="streak-display">0 Days</span>
+                </div>
+                <div class="stat-item">
+                    <span>Mastered</span>
+                    <span class="stat-value" id="mastered-display">0 Cards</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat View -->
+            <section id="chat-view" class="view-section active">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message model">
+                            Hallo! I am your German Tutor. How can I help you today?
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleEnter(event)">
+                        <button onclick="sendMessage()">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards View -->
+            <section id="flashcards-view" class="view-section">
+                <div class="flashcards-container">
+                    <div class="flashcard-controls">
+                        <input type="text" id="topic-input" placeholder="Enter topic (e.g., Food, Travel)">
+                        <button onclick="generateFlashcards()">Generate Cards</button>
+                    </div>
+
+                    <div class="card-scene" onclick="flipCard()">
+                        <div class="card" id="current-card">
+                            <div class="card-face card-front">
+                                <div class="card-text">Willkommen</div>
+                                <div class="card-subtext">Tap to flip</div>
+                            </div>
+                            <div class="card-face card-back">
+                                <div class="card-text">Welcome</div>
+                                <div class="card-subtext">English</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons" id="card-actions" style="display: none;">
+                        <button class="btn-secondary" onclick="markCard(false)">
+                            <i class="fa-solid fa-xmark"></i> Still Learning
+                        </button>
+                        <button onclick="markCard(true)">
+                            <i class="fa-solid fa-check"></i> Mastered
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; color: var(--text-muted);" id="card-counter"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
